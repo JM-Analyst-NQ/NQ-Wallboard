@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>North Quay Wallboard</title>
+
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* Visible viewport (clips the embedded site) */
+    #viewport {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: #000;
+    }
+
+    /* Embedded page (taller + moved up to "scroll down") */
+    #frame {
+      position: absolute;   /* IMPORTANT: enables top offset */
+      left: 0;
+      top: 0;
+      width: 100vw;
+      border: 0;
+      background: #000;
+    }
+
+    /* Logo overlay */
+    #brand {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 99999;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      pointer-events: none;
+    }
+
+    #brand img {
+      height: 34px;  /* adjust logo size here */
+      width: auto;
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Brand/logo -->
+  <div id="brand">
+    <img src="https://jmanalyst-as.github.io/NQHDashboard/assets/logo.jpg" alt="North Quay">
+  </div>
+
+  <!-- Cropped viewport -->
+  <div id="viewport">
+    <iframe
+      id="frame"
+      src="https://worldtensionwatch.com/"
+      allow="fullscreen"
+      referrerpolicy="no-referrer"
+      loading="eager"
+    ></iframe>
+  </div>
+
+  <script>
+    // "Bumper" / fake scroll amount (px)
+    // You changed this from 300 to 800
+    const OFFSET = 800;
+
+    const frame = document.getElementById("frame");
+
+    function applyOffset() {
+      // Shift iframe UP so we start lower down the page
+      frame.style.top = (-OFFSET) + "px";
+
+      // Make iframe taller so it still fills the screen after shifting
+      frame.style.height = `calc(100vh + ${OFFSET}px)`;
+    }
+
+    applyOffset();
+    window.addEventListener("resize", applyOffset);
+  </script>
+</body>
+</html>
